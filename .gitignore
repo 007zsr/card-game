@@ -1,0 +1,28 @@
+# Godot 4 runtime caches
+.godot/
+/android/
+/.import/
+
+# Local runtime artifacts
+/logs/
+/trash/
+
+# Local editor and agent state
+/.vscode/
+/.agent/
+
+# Temporary validation leftovers
+/__tmp_*
+
+# OS-generated noise
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Generic local scratch files
+*.tmp
+*.bak
+
+# Python cache artifacts
+__pycache__/
+*.pyc

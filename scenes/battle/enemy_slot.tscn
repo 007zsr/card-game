@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/enemy_slot_runtime.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/battle/status_bar.gd" id="2"]
+
+[node name="EnemySlot" type="Button"]
+custom_minimum_size = Vector2(120, 88)
+toggle_mode = true
+script = ExtResource("1")
+text = ""
+
+[node name="ContentMargin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="ContentLayout" type="VBoxContainer" parent="ContentMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="MainLabel" type="Label" parent="ContentMargin/ContentLayout"]
+size_flags_horizontal = 3
+autowrap_mode = 3
+mouse_filter = 2
+text = "空位"
+
+[node name="StatusBar" type="HFlowContainer" parent="ContentMargin/ContentLayout"]
+visible = false
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 4
+script = ExtResource("2")

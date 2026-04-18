@@ -1,0 +1,63 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="卡牌修仙传"
+run/main_scene="res://scenes/start_menu/start_menu.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+SceneRouter="*res://autoload/scene_router.gd"
+CardLibrary="*res://autoload/card_library.gd"
+CardEffectRegistry="*res://autoload/card_effect_registry.gd"
+EnemyLibrary="*res://autoload/enemy_library_runtime.gd"
+BattleRouter="*res://autoload/battle_router_runtime.gd"
+PlayerRuntime="*res://autoload/player_runtime.gd"
+ItemLibrary="*res://autoload/item_library.gd"
+ItemContainerService="*res://autoload/item_container_service.gd"
+EquipmentEffectRegistry="*res://autoload/equipment_effect_registry.gd"
+EquipmentService="*res://autoload/equipment_service.gd"
+MapLibrary="*res://autoload/map_library_runtime.gd"
+MapRuntime="*res://autoload/map_runtime.gd"
+MapRouter="*res://autoload/map_router.gd"
+DialogueLibrary="*res://autoload/dialogue_library.gd"
+DialogueState="*res://autoload/dialogue_state.gd"
+DialogueRuntime="*res://autoload/dialogue_runtime.gd"
+
+[debug]
+
+file_logging/enable_file_logging=true
+file_logging/log_path="E:\\working_VSCODE\\2026_4_14_newgame\\logs\\godot.log"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/size/min_width=1180
+window/size/min_height=720
+
+[editor]
+
+run/main_run_args="--log-file logs/godot.log"
+
+[gui]
+
+theme/custom="res://ui/theme/app_theme.tres"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[rendering]
+
+rendering_device/driver.windows="d3d12"

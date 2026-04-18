@@ -1,0 +1,67 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/settings_content.gd" id="1"]
+
+[node name="SettingsContent" type="MarginContainer"]
+script = ExtResource("1")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ContentSplit" type="HSplitContainer" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="OverviewFrame" type="PanelContainer" parent="ContentSplit"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="OverviewMargin" type="MarginContainer" parent="ContentSplit/OverviewFrame"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="OverviewLayout" type="VBoxContainer" parent="ContentSplit/OverviewFrame/OverviewMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="ContentSplit/OverviewFrame/OverviewMargin/OverviewLayout"]
+text = "设置总览"
+
+[node name="DescriptionLabel" type="Label" parent="ContentSplit/OverviewFrame/OverviewMargin/OverviewLayout"]
+text = "当前为统一设置入口占位页。后续音量、分辨率、按键、界面缩放等设置继续沿用这里扩展，不再为单个模块另起一套页面结构。"
+autowrap_mode = 3
+
+[node name="PlaceholderLabel" type="Label" parent="ContentSplit/OverviewFrame/OverviewMargin/OverviewLayout"]
+size_flags_vertical = 3
+text = "现阶段先保持主页面壳层、统一字体与响应式规则稳定。等业务设置项逐步接入时，直接在此页的容器里补块状分组即可。"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="GuidanceFrame" type="PanelContainer" parent="ContentSplit"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GuidanceMargin" type="MarginContainer" parent="ContentSplit/GuidanceFrame"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="GuidanceLayout" type="VBoxContainer" parent="ContentSplit/GuidanceFrame/GuidanceMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="GuidanceTitleLabel" type="Label" parent="ContentSplit/GuidanceFrame/GuidanceMargin/GuidanceLayout"]
+text = "接入约束"
+
+[node name="GuidanceBodyLabel" type="Label" parent="ContentSplit/GuidanceFrame/GuidanceMargin/GuidanceLayout"]
+size_flags_vertical = 3
+text = "新增设置项时统一使用 UTF-8 中文文本、项目内字体资源与容器布局；全屏 16:9 视为默认验收场景，窗口缩放只是同一套规则下的兼容表现。"
+autowrap_mode = 3
+vertical_alignment = 1

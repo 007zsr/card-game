@@ -1,0 +1,225 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/main_hub_shell.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/pages/status_page.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/pages/equipment_page.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/cards/my_cards_page.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/shared/settings_content.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/pages/map_page.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/maps/map_scene_host.tscn" id="7"]
+
+[node name="MainHub" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0784314, 0.0941176, 0.129412, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 32
+theme_override_constants/margin_bottom = 28
+
+[node name="RootLayout" type="VBoxContainer" parent="MarginContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 20
+
+[node name="PageHeader" type="PanelContainer" parent="MarginContainer/RootLayout"]
+custom_minimum_size = Vector2(0, 118)
+size_flags_horizontal = 3
+
+[node name="HeaderMargin" type="MarginContainer" parent="MarginContainer/RootLayout/PageHeader"]
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="HeaderLayout" type="VBoxContainer" parent="MarginContainer/RootLayout/PageHeader/HeaderMargin"]
+theme_override_constants/separation = 8
+
+[node name="PageTitleLabel" type="Label" parent="MarginContainer/RootLayout/PageHeader/HeaderMargin/HeaderLayout"]
+text = "地图与州际路由"
+theme_override_font_sizes/font_size = 32
+
+[node name="PageSubtitleLabel" type="Label" parent="MarginContainer/RootLayout/PageHeader/HeaderMargin/HeaderLayout"]
+text = "查看当前州、州际方位、交互提示与场景主体，统一沿用现役地图主链。"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="ContentFrame" type="PanelContainer" parent="MarginContainer/RootLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentMargin" type="MarginContainer" parent="MarginContainer/RootLayout/ContentFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="ContentStack" type="Control" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin"]
+custom_minimum_size = Vector2(0, 520)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+layout_mode = 2
+
+[node name="SceneHost" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack" instance=ExtResource("7")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelOverlay" type="Control" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="OverlayShade" type="ColorRect" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0509804, 0.0627451, 0.0862745, 0.66)
+
+[node name="PanelMargin" type="MarginContainer" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="PanelShell" type="PanelContainer" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PanelShellMargin" type="MarginContainer" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="PanelPages" type="Control" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell/PanelShellMargin"]
+custom_minimum_size = Vector2(0, 520)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+layout_mode = 2
+
+[node name="MapPage" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell/PanelShellMargin/PanelPages" instance=ExtResource("6")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatusPage" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell/PanelShellMargin/PanelPages" instance=ExtResource("2")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="EquipmentPage" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell/PanelShellMargin/PanelPages" instance=ExtResource("3")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MyCardsPage" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell/PanelShellMargin/PanelPages" instance=ExtResource("4")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsPage" parent="MarginContainer/RootLayout/ContentFrame/ContentMargin/ContentStack/PanelOverlay/PanelMargin/PanelShell/PanelShellMargin/PanelPages" instance=ExtResource("5")]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NavigationBar" type="PanelContainer" parent="MarginContainer/RootLayout"]
+custom_minimum_size = Vector2(0, 94)
+size_flags_horizontal = 3
+
+[node name="NavMargin" type="MarginContainer" parent="MarginContainer/RootLayout/NavigationBar"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="NavButtons" type="HBoxContainer" parent="MarginContainer/RootLayout/NavigationBar/NavMargin"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 14
+
+[node name="MapButton" type="Button" parent="MarginContainer/RootLayout/NavigationBar/NavMargin/NavButtons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+toggle_mode = true
+text = "地图"
+
+[node name="StatusButton" type="Button" parent="MarginContainer/RootLayout/NavigationBar/NavMargin/NavButtons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+toggle_mode = true
+text = "当前状态"
+
+[node name="EquipmentButton" type="Button" parent="MarginContainer/RootLayout/NavigationBar/NavMargin/NavButtons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+toggle_mode = true
+text = "装备"
+
+[node name="CardsButton" type="Button" parent="MarginContainer/RootLayout/NavigationBar/NavMargin/NavButtons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+toggle_mode = true
+text = "我的卡牌"
+
+[node name="SettingsButton" type="Button" parent="MarginContainer/RootLayout/NavigationBar/NavMargin/NavButtons"]
+custom_minimum_size = Vector2(0, 52)
+size_flags_horizontal = 3
+toggle_mode = true
+text = "设置"

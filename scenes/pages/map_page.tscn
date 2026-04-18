@@ -1,0 +1,160 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/map_page.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/maps/region_overview_graph.tscn" id="2"]
+
+[node name="MapPage" type="MarginContainer"]
+script = ExtResource("1")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ContentSplit" type="HSplitContainer" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="InfoColumn" type="VBoxContainer" parent="ContentSplit"]
+custom_minimum_size = Vector2(340, 0)
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="SceneSummaryFrame" type="PanelContainer" parent="ContentSplit/InfoColumn"]
+size_flags_horizontal = 3
+
+[node name="SceneSummaryMargin" type="MarginContainer" parent="ContentSplit/InfoColumn/SceneSummaryFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="SceneSummaryLayout" type="VBoxContainer" parent="ContentSplit/InfoColumn/SceneSummaryFrame/SceneSummaryMargin"]
+theme_override_constants/separation = 8
+
+[node name="SceneSectionLabel" type="Label" parent="ContentSplit/InfoColumn/SceneSummaryFrame/SceneSummaryMargin/SceneSummaryLayout"]
+text = "当前场景"
+
+[node name="SceneTitleLabel" type="Label" parent="ContentSplit/InfoColumn/SceneSummaryFrame/SceneSummaryMargin/SceneSummaryLayout"]
+text = "地图加载中"
+theme_override_font_sizes/font_size = 24
+
+[node name="SceneMetaLabel" type="Label" parent="ContentSplit/InfoColumn/SceneSummaryFrame/SceneSummaryMargin/SceneSummaryLayout"]
+text = "当前层级：州地图 | 当前州：未知"
+autowrap_mode = 3
+
+[node name="SceneHintLabel" type="Label" parent="ContentSplit/InfoColumn/SceneSummaryFrame/SceneSummaryMargin/SceneSummaryLayout"]
+text = "地图面板只读取现役地图真值链；关闭后会回到原场景，不重载当前场景。"
+autowrap_mode = 3
+
+[node name="RegionOverviewFrame" type="PanelContainer" parent="ContentSplit/InfoColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="RegionOverviewMargin" type="MarginContainer" parent="ContentSplit/InfoColumn/RegionOverviewFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="RegionOverviewLayout" type="VBoxContainer" parent="ContentSplit/InfoColumn/RegionOverviewFrame/RegionOverviewMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="RegionOverviewLabel" type="Label" parent="ContentSplit/InfoColumn/RegionOverviewFrame/RegionOverviewMargin/RegionOverviewLayout"]
+text = "州际方位总览"
+
+[node name="RegionOverviewHintLabel" type="Label" parent="ContentSplit/InfoColumn/RegionOverviewFrame/RegionOverviewMargin/RegionOverviewLayout"]
+text = "黄色高亮表示当前所在州；节点位置与可走路由保持同一份拓扑真值。"
+autowrap_mode = 3
+
+[node name="RegionOverviewGraph" parent="ContentSplit/InfoColumn/RegionOverviewFrame/RegionOverviewMargin/RegionOverviewLayout" instance=ExtResource("2")]
+custom_minimum_size = Vector2(0, 300)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+layout_mode = 2
+
+[node name="StatusFrame" type="PanelContainer" parent="ContentSplit/InfoColumn"]
+size_flags_horizontal = 3
+
+[node name="StatusMargin" type="MarginContainer" parent="ContentSplit/InfoColumn/StatusFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="StatusLayout" type="VBoxContainer" parent="ContentSplit/InfoColumn/StatusFrame/StatusMargin"]
+theme_override_constants/separation = 8
+
+[node name="StatusTitleLabel" type="Label" parent="ContentSplit/InfoColumn/StatusFrame/StatusMargin/StatusLayout"]
+text = "查看说明"
+
+[node name="StatusLabel" type="Label" parent="ContentSplit/InfoColumn/StatusFrame/StatusMargin/StatusLayout"]
+text = "地图运行时加载中。"
+autowrap_mode = 3
+
+[node name="DetailsColumn" type="VBoxContainer" parent="ContentSplit"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="MapSummaryFrame" type="PanelContainer" parent="ContentSplit/DetailsColumn"]
+size_flags_horizontal = 3
+
+[node name="MapSummaryMargin" type="MarginContainer" parent="ContentSplit/DetailsColumn/MapSummaryFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MapSummaryLayout" type="VBoxContainer" parent="ContentSplit/DetailsColumn/MapSummaryFrame/MapSummaryMargin"]
+theme_override_constants/separation = 8
+
+[node name="MapSummaryTitleLabel" type="Label" parent="ContentSplit/DetailsColumn/MapSummaryFrame/MapSummaryMargin/MapSummaryLayout"]
+text = "地图面板说明"
+
+[node name="MapSummaryHintLabel" type="Label" parent="ContentSplit/DetailsColumn/MapSummaryFrame/MapSummaryMargin/MapSummaryLayout"]
+text = "该面板只负责查看当前州、场景层级与州际方位；玩家常态活动画面仍在主界面的场景层。"
+autowrap_mode = 3
+
+[node name="MapFrame" type="PanelContainer" parent="ContentSplit/DetailsColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MapMargin" type="MarginContainer" parent="ContentSplit/DetailsColumn/MapFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="MapLayout" type="VBoxContainer" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="CurrentLocationLabel" type="Label" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin/MapLayout"]
+text = "当前位置加载中。"
+autowrap_mode = 3
+
+[node name="ScenePointsFrame" type="PanelContainer" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin/MapLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ScenePointsMargin" type="MarginContainer" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin/MapLayout/ScenePointsFrame"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 14
+
+[node name="ScenePointsLayout" type="VBoxContainer" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin/MapLayout/ScenePointsFrame/ScenePointsMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ScenePointsTitleLabel" type="Label" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin/MapLayout/ScenePointsFrame/ScenePointsMargin/ScenePointsLayout"]
+text = "当前场景出口与交互"
+
+[node name="ScenePointsBodyLabel" type="Label" parent="ContentSplit/DetailsColumn/MapFrame/MapMargin/MapLayout/ScenePointsFrame/ScenePointsMargin/ScenePointsLayout"]
+text = "当前场景点位加载中。"
+autowrap_mode = 3

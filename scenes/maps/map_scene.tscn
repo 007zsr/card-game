@@ -1,0 +1,71 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/map_scene.gd" id="1"]
+
+[node name="MapScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="SceneLayout" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 10
+
+[node name="InstructionLabel" type="Label" parent="SceneLayout"]
+text = "地图加载中。"
+autowrap_mode = 3
+
+[node name="MapFrame" type="PanelContainer" parent="SceneLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+clip_contents = true
+
+[node name="MapViewport" type="Control" parent="SceneLayout/MapFrame"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 1
+clip_contents = true
+
+[node name="MapSurface" type="ColorRect" parent="SceneLayout/MapFrame/MapViewport"]
+custom_minimum_size = Vector2(0, 0)
+layout_mode = 2
+mouse_filter = 1
+color = Color(0.188235, 0.247059, 0.188235, 1)
+
+[node name="ObstacleLayer" type="Control" parent="SceneLayout/MapFrame/MapViewport/MapSurface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PointLayer" type="Control" parent="SceneLayout/MapFrame/MapViewport/MapSurface"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TargetMarker" type="ColorRect" parent="SceneLayout/MapFrame/MapViewport/MapSurface"]
+visible = false
+custom_minimum_size = Vector2(14, 14)
+mouse_filter = 2
+color = Color(0.98, 0.84, 0.36, 0.95)
+
+[node name="PlayerMarker" type="ColorRect" parent="SceneLayout/MapFrame/MapViewport/MapSurface"]
+custom_minimum_size = Vector2(22, 22)
+mouse_filter = 2
+color = Color(0.95, 0.95, 0.97, 1)

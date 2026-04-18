@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/maps/map_interaction_point.gd" id="1"]
+
+[node name="MapInteractionPoint" type="Button"]
+custom_minimum_size = Vector2(92, 36)
+size_flags_horizontal = 0
+size_flags_vertical = 0
+toggle_mode = false
+text = "入口"
+script = ExtResource("1")

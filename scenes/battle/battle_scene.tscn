@@ -1,0 +1,195 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/battle_scene.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/battle/status_bar.gd" id="2"]
+
+[node name="BattleScene" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0862745, 0.101961, 0.117647, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="RootLayout" type="VBoxContainer" parent="MarginContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="TopBar" type="HBoxContainer" parent="MarginContainer/RootLayout"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="BattleTitleLabel" type="Label" parent="MarginContainer/RootLayout/TopBar"]
+size_flags_horizontal = 3
+text = "战斗准备中"
+
+[node name="TurnStatusLabel" type="Label" parent="MarginContainer/RootLayout/TopBar"]
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "战斗准备中"
+
+[node name="ResultLabel" type="Label" parent="MarginContainer/RootLayout/TopBar"]
+visible = false
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = ""
+
+[node name="ReturnButton" type="Button" parent="MarginContainer/RootLayout/TopBar"]
+visible = false
+custom_minimum_size = Vector2(120, 40)
+text = "返回主界面"
+
+[node name="BodyLayout" type="HBoxContainer" parent="MarginContainer/RootLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="LeftColumn" type="VBoxContainer" parent="MarginContainer/RootLayout/BodyLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="PlayerFrame" type="PanelContainer" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn"]
+size_flags_horizontal = 3
+
+[node name="PlayerMargin" type="MarginContainer" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/PlayerFrame"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="PlayerLayout" type="VBoxContainer" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/PlayerFrame/PlayerMargin"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="PlayerStatsLabel" type="Label" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/PlayerFrame/PlayerMargin/PlayerLayout"]
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "玩家信息"
+
+[node name="PlayerStatusBar" type="HFlowContainer" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/PlayerFrame/PlayerMargin/PlayerLayout"]
+visible = false
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 6
+script = ExtResource("2")
+
+[node name="PileStatsLabel" type="Label" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/PlayerFrame/PlayerMargin/PlayerLayout"]
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "牌堆信息"
+
+[node name="LogFrame" type="PanelContainer" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LogMargin" type="MarginContainer" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/LogFrame"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BattleLogLabel" type="RichTextLabel" parent="MarginContainer/RootLayout/BodyLayout/LeftColumn/LogFrame/LogMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+bbcode_enabled = false
+scroll_active = true
+
+[node name="RightColumn" type="VBoxContainer" parent="MarginContainer/RootLayout/BodyLayout"]
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="EnemyFieldFrame" type="PanelContainer" parent="MarginContainer/RootLayout/BodyLayout/RightColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EnemyFieldMargin" type="MarginContainer" parent="MarginContainer/RootLayout/BodyLayout/RightColumn/EnemyFieldFrame"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="EnemyFieldLayout" type="VBoxContainer" parent="MarginContainer/RootLayout/BodyLayout/RightColumn/EnemyFieldFrame/EnemyFieldMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="EnemyHintLabel" type="Label" parent="MarginContainer/RootLayout/BodyLayout/RightColumn/EnemyFieldFrame/EnemyFieldMargin/EnemyFieldLayout"]
+size_flags_horizontal = 3
+autowrap_mode = 3
+text = "敌方站位区"
+
+[node name="EnemyGrid" type="GridContainer" parent="MarginContainer/RootLayout/BodyLayout/RightColumn/EnemyFieldFrame/EnemyFieldMargin/EnemyFieldLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+columns = 5
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="BottomFrame" type="PanelContainer" parent="MarginContainer/RootLayout"]
+custom_minimum_size = Vector2(0, 228)
+size_flags_horizontal = 3
+
+[node name="BottomMargin" type="MarginContainer" parent="MarginContainer/RootLayout/BottomFrame"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BottomLayout" type="VBoxContainer" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="HandScroll" type="ScrollContainer" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin/BottomLayout"]
+custom_minimum_size = Vector2(0, 156)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+horizontal_scroll_mode = 1
+
+[node name="HandCards" type="HBoxContainer" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin/BottomLayout/HandScroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 10
+
+[node name="ControlsRow" type="HBoxContainer" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin/BottomLayout"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="SelectedTargetLabel" type="Label" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin/BottomLayout/ControlsRow"]
+size_flags_horizontal = 3
+text = "目标：无"
+
+[node name="EnergyLabel" type="Label" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin/BottomLayout/ControlsRow"]
+size_flags_horizontal = 3
+horizontal_alignment = 1
+text = "灵气：0/0"
+
+[node name="EndTurnButton" type="Button" parent="MarginContainer/RootLayout/BottomFrame/BottomMargin/BottomLayout/ControlsRow"]
+custom_minimum_size = Vector2(140, 40)
+text = "结束回合"

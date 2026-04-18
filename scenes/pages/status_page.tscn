@@ -1,0 +1,147 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/status_page.gd" id="1"]
+
+[node name="StatusPage" type="MarginContainer"]
+script = ExtResource("1")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ContentSplit" type="HSplitContainer" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="OverviewColumn" type="VBoxContainer" parent="ContentSplit"]
+custom_minimum_size = Vector2(340, 0)
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="OverviewFrame" type="PanelContainer" parent="ContentSplit/OverviewColumn"]
+size_flags_horizontal = 3
+
+[node name="OverviewMargin" type="MarginContainer" parent="ContentSplit/OverviewColumn/OverviewFrame"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="OverviewLayout" type="VBoxContainer" parent="ContentSplit/OverviewColumn/OverviewFrame/OverviewMargin"]
+theme_override_constants/separation = 10
+
+[node name="OverviewTitleLabel" type="Label" parent="ContentSplit/OverviewColumn/OverviewFrame/OverviewMargin/OverviewLayout"]
+text = "运行时摘要"
+
+[node name="HintLabel" type="Label" parent="ContentSplit/OverviewColumn/OverviewFrame/OverviewMargin/OverviewLayout"]
+text = "这里展示角色当前的核心属性真值。主界面、地图、战斗、事件与奖励都应继续读取同一份 PlayerRuntime。"
+autowrap_mode = 3
+
+[node name="RuntimeSummaryLabel" type="Label" parent="ContentSplit/OverviewColumn/OverviewFrame/OverviewMargin/OverviewLayout"]
+text = "修为 0 | 神石 0 | 肉体强度 0"
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 20
+
+[node name="GuidanceFrame" type="PanelContainer" parent="ContentSplit/OverviewColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="GuidanceMargin" type="MarginContainer" parent="ContentSplit/OverviewColumn/GuidanceFrame"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="GuidanceLayout" type="VBoxContainer" parent="ContentSplit/OverviewColumn/GuidanceFrame/GuidanceMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="GuidanceTitleLabel" type="Label" parent="ContentSplit/OverviewColumn/GuidanceFrame/GuidanceMargin/GuidanceLayout"]
+text = "接入规则"
+
+[node name="GuidanceBodyLabel" type="Label" parent="ContentSplit/OverviewColumn/GuidanceFrame/GuidanceMargin/GuidanceLayout"]
+size_flags_vertical = 3
+text = "当前页只负责展示运行时真实来源与后续扩展挂点，不在这里私自结算成长、战斗或奖励。后续新增状态模块时，优先接入同一套页面壳层与统一字体，而不是重新写一页小窗布局。"
+autowrap_mode = 3
+vertical_alignment = 1
+
+[node name="DetailsColumn" type="VBoxContainer" parent="ContentSplit"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="StatsFrame" type="PanelContainer" parent="ContentSplit/DetailsColumn"]
+size_flags_horizontal = 3
+
+[node name="StatsMargin" type="MarginContainer" parent="ContentSplit/DetailsColumn/StatsFrame"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="StatsLayout" type="VBoxContainer" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
+
+[node name="SectionLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout"]
+text = "角色核心属性"
+
+[node name="StatsGrid" type="GridContainer" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout"]
+columns = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 18
+theme_override_constants/v_separation = 12
+
+[node name="SpiritPowerTitleLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout/StatsGrid"]
+text = "修为"
+
+[node name="SpiritPowerValueLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout/StatsGrid"]
+horizontal_alignment = 2
+text = "0"
+theme_override_font_sizes/font_size = 26
+
+[node name="DivineSenseTitleLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout/StatsGrid"]
+text = "神石"
+
+[node name="DivineSenseValueLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout/StatsGrid"]
+horizontal_alignment = 2
+text = "0"
+theme_override_font_sizes/font_size = 26
+
+[node name="TenacityTitleLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout/StatsGrid"]
+text = "肉体强度"
+
+[node name="TenacityValueLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout/StatsGrid"]
+horizontal_alignment = 2
+text = "0"
+theme_override_font_sizes/font_size = 26
+
+[node name="FooterLabel" type="Label" parent="ContentSplit/DetailsColumn/StatsFrame/StatsMargin/StatsLayout"]
+text = "本轮先收束状态展示结构与运行时真值读取链，不在这里新增成长、战斗或奖励结算。"
+autowrap_mode = 3
+
+[node name="ExtensionFrame" type="PanelContainer" parent="ContentSplit/DetailsColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ExtensionMargin" type="MarginContainer" parent="ContentSplit/DetailsColumn/ExtensionFrame"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ExtensionLayout" type="VBoxContainer" parent="ContentSplit/DetailsColumn/ExtensionFrame/ExtensionMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ExtensionTitleLabel" type="Label" parent="ContentSplit/DetailsColumn/ExtensionFrame/ExtensionMargin/ExtensionLayout"]
+text = "后续扩展挂点"
+
+[node name="ExtensionBodyLabel" type="Label" parent="ContentSplit/DetailsColumn/ExtensionFrame/ExtensionMargin/ExtensionLayout"]
+size_flags_vertical = 3
+text = "这里预留给后续状态标签、被动效果、战斗前摘要、任务状态和临时修正值。新增内容时继续通过容器扩展，不再靠绝对坐标往左上角补控件。"
+autowrap_mode = 3
+vertical_alignment = 1

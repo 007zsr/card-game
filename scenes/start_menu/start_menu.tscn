@@ -1,0 +1,103 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/start_menu.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/shared/settings_content.tscn" id="2"]
+
+[node name="StartMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.101961, 0.121569, 0.168627, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(420, 320)
+
+[node name="PanelMargin" type="MarginContainer" parent="CenterContainer/MainPanel"]
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 28
+
+[node name="MenuLayout" type="VBoxContainer" parent="CenterContainer/MainPanel/PanelMargin"]
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/MainPanel/PanelMargin/MenuLayout"]
+text = "卡牌修仙传"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/MainPanel/PanelMargin/MenuLayout"]
+text = "最小可运行界面骨架"
+horizontal_alignment = 1
+
+[node name="StartGameButton" type="Button" parent="CenterContainer/MainPanel/PanelMargin/MenuLayout"]
+custom_minimum_size = Vector2(0, 52)
+text = "开始游戏"
+
+[node name="SettingsButton" type="Button" parent="CenterContainer/MainPanel/PanelMargin/MenuLayout"]
+custom_minimum_size = Vector2(0, 52)
+text = "设置"
+
+[node name="ExitGameButton" type="Button" parent="CenterContainer/MainPanel/PanelMargin/MenuLayout"]
+custom_minimum_size = Vector2(0, 52)
+text = "退出游戏"
+
+[node name="SettingsOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="SettingsOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="SettingsOverlay/CenterContainer"]
+custom_minimum_size = Vector2(480, 220)
+
+[node name="MarginContainer" type="MarginContainer" parent="SettingsOverlay/CenterContainer/PanelContainer"]
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer"]
+theme_override_constants/separation = 12
+
+[node name="SettingsContent" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer" instance=ExtResource("2")]
+
+[node name="CloseSettingsButton" type="Button" parent="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+text = "关闭"
+
+[connection signal="pressed" from="CenterContainer/MainPanel/PanelMargin/MenuLayout/StartGameButton" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="CenterContainer/MainPanel/PanelMargin/MenuLayout/SettingsButton" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/MainPanel/PanelMargin/MenuLayout/ExitGameButton" to="." method="_on_exit_game_pressed"]
+[connection signal="pressed" from="SettingsOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/CloseSettingsButton" to="." method="_on_close_settings_pressed"]

@@ -1,0 +1,139 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/equipment_page.gd" id="1_hna7e"]
+
+[node name="EquipmentPage" type="MarginContainer"]
+script = ExtResource("1_hna7e")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ContentLayout" type="VBoxContainer" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="ContentLayout"]
+text = "装备总览"
+
+[node name="HintLabel" type="Label" parent="ContentLayout"]
+text = "左侧为角色装备栏，右侧为统一背包。拖拽、双击、右键和详情按钮都会走同一套 EquipmentService。"
+autowrap_mode = 3
+
+[node name="BodyLayout" type="HSplitContainer" parent="ContentLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 18
+
+[node name="EquipmentColumn" type="VBoxContainer" parent="ContentLayout/BodyLayout"]
+custom_minimum_size = Vector2(320, 0)
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="EquipmentFrame" type="PanelContainer" parent="ContentLayout/BodyLayout/EquipmentColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EquipmentMargin" type="MarginContainer" parent="ContentLayout/BodyLayout/EquipmentColumn/EquipmentFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="EquipmentLayout" type="VBoxContainer" parent="ContentLayout/BodyLayout/EquipmentColumn/EquipmentFrame/EquipmentMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="EquipmentTitleLabel" type="Label" parent="ContentLayout/BodyLayout/EquipmentColumn/EquipmentFrame/EquipmentMargin/EquipmentLayout"]
+text = "角色装备栏"
+
+[node name="EquipmentSlotsGrid" type="GridContainer" parent="ContentLayout/BodyLayout/EquipmentColumn/EquipmentFrame/EquipmentMargin/EquipmentLayout"]
+columns = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="EquipmentFooterLabel" type="Label" parent="ContentLayout/BodyLayout/EquipmentColumn/EquipmentFrame/EquipmentMargin/EquipmentLayout"]
+text = "固定六槽：头盔、武器、副手、衣服、鞋子、裤子。"
+autowrap_mode = 3
+
+[node name="InventoryColumn" type="VBoxContainer" parent="ContentLayout/BodyLayout"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 14
+
+[node name="DetailFrame" type="PanelContainer" parent="ContentLayout/BodyLayout/InventoryColumn"]
+size_flags_horizontal = 3
+
+[node name="DetailMargin" type="MarginContainer" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="DetailLayout" type="VBoxContainer" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame/DetailMargin"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="DetailTitleLabel" type="Label" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame/DetailMargin/DetailLayout"]
+text = "选择一个物品"
+
+[node name="DetailMetaLabel" type="Label" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame/DetailMargin/DetailLayout"]
+text = "左侧查看装备，右侧查看背包"
+autowrap_mode = 3
+
+[node name="DetailEffectLabel" type="Label" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame/DetailMargin/DetailLayout"]
+text = "效果：未选择"
+autowrap_mode = 3
+
+[node name="DetailDescriptionLabel" type="Label" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame/DetailMargin/DetailLayout"]
+text = "支持拖拽、双击和右键菜单。"
+autowrap_mode = 3
+
+[node name="PrimaryActionButton" type="Button" parent="ContentLayout/BodyLayout/InventoryColumn/DetailFrame/DetailMargin/DetailLayout"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+size_flags_horizontal = 3
+text = "装备"
+
+[node name="BagFrame" type="PanelContainer" parent="ContentLayout/BodyLayout/InventoryColumn"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BagMargin" type="MarginContainer" parent="ContentLayout/BodyLayout/InventoryColumn/BagFrame"]
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="BagLayout" type="VBoxContainer" parent="ContentLayout/BodyLayout/InventoryColumn/BagFrame/BagMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="BagTitleLabel" type="Label" parent="ContentLayout/BodyLayout/InventoryColumn/BagFrame/BagMargin/BagLayout"]
+text = "背包 / 物品栏"
+
+[node name="BagScroll" type="ScrollContainer" parent="ContentLayout/BodyLayout/InventoryColumn/BagFrame/BagMargin/BagLayout"]
+custom_minimum_size = Vector2(0, 320)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BagGrid" type="GridContainer" parent="ContentLayout/BodyLayout/InventoryColumn/BagFrame/BagMargin/BagLayout/BagScroll"]
+columns = 4
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="BagFooterLabel" type="Label" parent="ContentLayout/BodyLayout/InventoryColumn/BagFrame/BagMargin/BagLayout"]
+text = "拖到左侧装备槽可上身，拖回背包可卸下或交换。"
+autowrap_mode = 3
+
+[node name="StatusLabel" type="Label" parent="ContentLayout"]
+text = "装备页已接入真实运行时数据。"
+autowrap_mode = 3
+
+[node name="ContextMenu" type="PopupMenu" parent="."]

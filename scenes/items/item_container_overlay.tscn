@@ -1,0 +1,92 @@
+[gd_scene load_steps=2 format=3 uid="uid://dw04xh0g2f7ir"]
+
+[ext_resource type="Script" path="res://scripts/ui/item_container_overlay.gd" id="1"]
+
+[node name="ItemContainerOverlay" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.62)
+mouse_filter = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(760, 520)
+layout_mode = 2
+
+[node name="PanelMargin" type="MarginContainer" parent="CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="ContentLayout" type="VBoxContainer" parent="CenterContainer/PanelContainer/PanelMargin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HeaderRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 22
+text = "测试箱"
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout"]
+layout_mode = 2
+text = "物品先进入背包，再通过现役装备页执行装备。"
+autowrap_mode = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TakeAllButton" type="Button" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout/ActionRow"]
+layout_mode = 2
+text = "全部拿取"
+
+[node name="CloseButton" type="Button" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout/ActionRow"]
+layout_mode = 2
+text = "关闭"
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout"]
+layout_mode = 2
+autowrap_mode = 3
+text = "支持全部拿取、双击单件拿取和右键单件拿取。"
+
+[node name="SlotScroll" type="ScrollContainer" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout"]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SlotGrid" type="GridContainer" parent="CenterContainer/PanelContainer/PanelMargin/ContentLayout/SlotScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+columns = 3
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="ContextMenu" type="PopupMenu" parent="."]

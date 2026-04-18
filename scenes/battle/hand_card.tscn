@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/battle/hand_card.gd" id="1"]
+
+[node name="HandCard" type="Button"]
+custom_minimum_size = Vector2(168, 148)
+text = "手牌"
+script = ExtResource("1")

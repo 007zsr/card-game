@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/item_slot.gd" id="1_vxwt4"]
+
+[node name="ItemSlot" type="PanelContainer"]
+custom_minimum_size = Vector2(118, 118)
+mouse_filter = 1
+script = ExtResource("1_vxwt4")
+
+[node name="SlotMargin" type="MarginContainer" parent="."]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SlotLayout" type="VBoxContainer" parent="SlotMargin"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="SlotLabel" type="Label" parent="SlotMargin/SlotLayout"]
+text = "Slot"
+
+[node name="IconRect" type="ColorRect" parent="SlotMargin/SlotLayout"]
+custom_minimum_size = Vector2(0, 34)
+color = Color(0.2, 0.223529, 0.25098, 1)
+
+[node name="IconLabel" type="Label" parent="SlotMargin/SlotLayout/IconRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "--"
+
+[node name="ItemNameLabel" type="Label" parent="SlotMargin/SlotLayout"]
+text = "空槽"
+autowrap_mode = 3
+
+[node name="ItemMetaLabel" type="Label" parent="SlotMargin/SlotLayout"]
+text = "等待放入物品"
+autowrap_mode = 3

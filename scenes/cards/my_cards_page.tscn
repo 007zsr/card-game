@@ -1,0 +1,45 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/my_cards_page.gd" id="1"]
+
+[node name="MyCardsPage" type="MarginContainer"]
+script = ExtResource("1")
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 18
+
+[node name="ContentLayout" type="VBoxContainer" parent="."]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="ContentLayout"]
+text = "卡牌仓库"
+
+[node name="HintLabel" type="Label" parent="ContentLayout"]
+text = "这里按单卡实例显示当前玩家持有的全部卡牌。一张卡占一个完整卡面格子，不再按数量聚合。"
+autowrap_mode = 3
+
+[node name="EmptyStateLabel" type="Label" parent="ContentLayout"]
+visible = false
+text = "当前没有持有任何卡牌。"
+
+[node name="CardGridScroll" type="ScrollContainer" parent="ContentLayout"]
+custom_minimum_size = Vector2(0, 420)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="CardGrid" type="GridContainer" parent="ContentLayout/CardGridScroll"]
+columns = 6
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+
+[node name="TestBattleButton" type="Button" parent="ContentLayout"]
+custom_minimum_size = Vector2(0, 48)
+size_flags_horizontal = 3
+text = "测试战斗"
+
+[node name="BattleHintLabel" type="Label" parent="ContentLayout"]
+text = "使用当前测试牌组发起一场正式战斗，入口会走统一 BattleRouter。"
+autowrap_mode = 3
